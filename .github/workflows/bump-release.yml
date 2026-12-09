@@ -16,7 +16,7 @@ on:
         type: string
         required: true
       app:
-        description: 'dsp-app tag (e.g. v13.3.0)'
+        description: 'DSP-APP version (e.g. v13.3.0); recorded only, its docs come with the dsp-api tag'
         type: string
         required: true
       tools:
@@ -56,10 +56,10 @@ jobs:
             exit 1
           fi
 
-      # Token-R: contents+pull-requests READ on 5 repos. Used by checkout (incl.
+      # Token-R: contents+pull-requests READ on 4 repos. Used by checkout (incl.
       # submodule fetches), the META resolver, and the open-PR guard.
       # SHA-pinned (v3 == bcd2ba4) since this action handles private-key material.
-      - name: Mint App token (read — 5 repos)
+      - name: Mint App token (read — 4 repos)
         id: app-token-read
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1  # v3
         with:
@@ -69,14 +69,13 @@ jobs:
           repositories: |
             dsp-docs
             dsp-api
-            dsp-app
             dsp-tools
             dsp-meta
           permission-contents: read
           permission-pull-requests: read
 
       # Token-W: contents+pull-requests WRITE on dsp-docs ONLY. Used by git push,
-      # gh pr create, and gh pr merge. The 4 submodule repos never see a
+      # gh pr create, and gh pr merge. The 3 submodule repos never see a
       # write-capable token via this workflow.
       # SHA-pinned (v3 == bcd2ba4) since this action handles private-key material.
       - name: Mint App token (write — dsp-docs only)

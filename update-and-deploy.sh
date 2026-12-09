@@ -35,6 +35,11 @@ for ARGUMENT in "$@"; do
 		echo $sep
 	elif [[ $KEY == "deploy" ]]; then
 		deploy=$VALUE
+	elif [[ $KEY == "app" ]]; then
+		# DSP-APP lives in dsp-api under frontend/, so its docs come with the dsp-api submodule.
+		# The app version is recorded in release.mk only.
+		echo "DSP-APP ${VALUE}: docs come with the dsp-api submodule"
+		echo $sep
 	else
 		echo "Update submodule dsp-${KEY} ${VALUE}"
 		cd dsp/dsp-${KEY}

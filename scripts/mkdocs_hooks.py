@@ -7,7 +7,7 @@ and can never re-publish:
 - `/latest/...` was mike's alias for "the current release". It is referenced
   from runtime error messages in every `dsp-tools` release already on PyPI,
   from `dsp-api`'s published OpenAPI endpoint descriptions (mirrored into
-  `dsp-app`'s vendored copy of that spec), and from external documents (RDU
+  the app's vendored copy of that spec), and from external documents (RDU
   manuals and similar) that this repo cannot edit. Those references can never
   be corrected, so this path has to keep resolving indefinitely.
 - The stubs answer HTTP 200 (rather than a 404-and-redirect, as used for
