@@ -9,8 +9,8 @@ If you'd like to report an issue or contribute to the DSP, please contact us at 
 The DSP software is developed under git version control using [GitHub](https://github.com/dasch-swiss). It includes the
 following main repositories:
 
-[![DSP-API](https://img.shields.io/github/v/release/dasch-swiss/dsp-api?include_prereleases&filter=v*&label=DSP-API)](https://github.com/dasch-swiss/dsp-api)
-[![DSP-APP](https://img.shields.io/github/v/release/dasch-swiss/dsp-api?include_prereleases&filter=dsp-app-v*&label=DSP-APP)](https://github.com/dasch-swiss/dsp-api/tree/main/frontend)
+[![DSP-API](https://img.shields.io/github/v/release/dasch-swiss/dsp-api?include_prereleases&label=DSP-API)](https://github.com/dasch-swiss/dsp-api)
+[![DSP-APP](https://img.shields.io/github/v/release/dasch-swiss/dsp-das?include_prereleases&label=DSP-APP)](https://github.com/dasch-swiss/dsp-das)
 [![DSP-TOOLS](https://img.shields.io/github/v/release/dasch-swiss/dsp-tools?include_prereleases&label=DSP-TOOLS)](https://github.com/dasch-swiss/dsp-tools)
 [![DSP-UI-LIB](https://img.shields.io/github/v/release/dasch-swiss/dsp-ui-lib?include_prereleases&label=DSP-UI-LIB)](https://github.com/dasch-swiss/dsp-ui-lib)
 [![docs.dasch.swiss](https://img.shields.io/github/v/release/dasch-swiss/dsp-docs?include_prereleases&label=DSP-DOCS)](https://github.com/dasch-swiss/dsp-docs)

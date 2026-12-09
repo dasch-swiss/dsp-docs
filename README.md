@@ -5,7 +5,7 @@ on [docs.dasch.swiss](https://docs.dasch.swiss) is generated.
 It includes these components:
 
 - [DSP-API](https://github.com/dasch-swiss/dsp-api)
-- [DSP-APP](https://github.com/dasch-swiss/dsp-api/tree/main/frontend) (in the DSP-API repository)
+- [DSP-APP](https://github.com/dasch-swiss/dsp-das)
 - [DSP-TOOLS](https://github.com/dasch-swiss/dsp-tools)
 - [DSP-INGEST](https://github.com/dasch-swiss/dsp-ingest)
 - [DSP-META](https://github.com/dasch-swiss/dsp-meta)
@@ -15,10 +15,6 @@ It includes these components:
 Each software component has its own documentation in its repository.
 The individual documentations are stored as git submodules in the `/dsp` folder. Please do not change anything there.
 They have to be updated in their own repositories. To grab the latest version of them, run `make update-submodules`.
-
-DSP-APP has no submodule of its own: the app lives in `dsp-api` under `frontend/`, so its documentation comes with
-the `dsp-api` submodule, at the DSP-API version of the release. The `APP` version in `release.mk` is a record only.
-The `dsp-api` tag of a release must therefore contain `frontend/` (`v41.1.1` or later).
 
 In addition to those embedded contents, there are contents that live in this repository.
 They are stored in the `/docs` folder:
@@ -152,7 +148,7 @@ Run-time settings the maintainer must keep enabled (see §5 for secrets / vars):
 - **"Automatically delete head branches"** enabled at the same settings page. The bump
   workflow force-pushes defensively so a previously merged-and-not-deleted bump branch
   doesn't block a re-dispatch, but auto-delete is the canonical fix.
-- The three submodule repos (`dsp-api`, `dsp-tools`, `dsp-meta`) remain publicly
+- The four submodule repos (`dsp-api`, `dsp-app`, `dsp-tools`, `dsp-meta`) remain publicly
   readable — `make update-submodules` runs `git fetch` inside each submodule worktree without
   authentication. If any of those go private, `bump-release.yml` will need a credential
   helper inside the submodule fetches.
@@ -241,7 +237,7 @@ The symmetric switch on the dispatcher side is `vars.DSP_DOCS_DISPATCH_ENABLED` 
 #### 5. Credentials
 
 Auth uses the **DaSCH Bot App** installed at org level on dsp-docs, dsp-tools, dsp-api,
-dsp-meta. Workflows mint short-lived (1h) installation tokens; nothing is persisted.
+dsp-app, dsp-meta. Workflows mint short-lived (1h) installation tokens; nothing is persisted.
 
 | Secret / var | Location | Purpose |
 |---|---|---|
@@ -270,7 +266,7 @@ If a bump publishes broken docs:
    GitHub's auto-generated `Revert "deploy: …"` title; it lacks the `deploy:` prefix and
    `deploy.yml`'s commit-message gate will not fire.
 3. The PR body should revert `release.mk` to the previous DSP / API / APP / TOOLS / META
-   values and revert the three submodule pointers.
+   values and revert the four submodule pointers.
 4. Merge with `gh pr merge --squash <PR>`. `deploy.yml` fires; `mkdocs gh-deploy` republishes
    the flat site at the prior version.
 5. Verify `https://docs.dasch.swiss/version.json` shows the prior DSP.
