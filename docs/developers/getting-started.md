@@ -10,7 +10,7 @@ The basic components of DSP are:
 | Component                                             | Description                                                                                    |
 | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | [DSP-API](https://github.com/dasch-swiss/dsp-api)     | The core of our software stack: the RDF database that offers an access via API                 |
-| [DSP-APP](https://github.com/dasch-swiss/dsp-api/tree/main/frontend) | The web application that allows you to view and edit data in your browser; it lives in the DSP-API repository |
+| [DSP-APP](https://github.com/dasch-swiss/dsp-das)     | The web application that allows you to view and edit data in your browser                      |
 | [DSP-TOOLS](https://github.com/dasch-swiss/dsp-tools) | A Python library and command line tool to upload data models and big data sets to a DSP server |
 
 The DSP software can only be run on macOS and Linux.
@@ -255,7 +255,7 @@ If everything worked properly, the Dashboard in Docker Desktop should show those
 
 Please note that the DSP-APP container that was automatically started from within the DSP-API repo is just for convenience.
 If you want to actively work on DSP-APP,
-work in the [`frontend/` folder](https://github.com/dasch-swiss/dsp-api/tree/main/frontend) of the same repository
+you should clone the [DSP-DAS repo](https://github.com/dasch-swiss/dsp-das) separately
 and run it according to its own instructions.
 
 To stop everything, type
