@@ -3,5 +3,5 @@
 DSP=2026.12.01
 API=v41.1.0
 APP=v14.2.0
-TOOLS=v20.0.0
+TOOLS=v21.0.0
 META=dsp-meta-v2.4.16
