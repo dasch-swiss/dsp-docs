@@ -23,6 +23,8 @@ nav:
 # but the monorepo plugin does not apply the exclude_docs of included configs.
 exclude_docs: |
   DSP-API/contexts/
+  DSP-API/learnings/
+  DSP-API/specs/
 
 plugins:
   - git-revision-date-localized
